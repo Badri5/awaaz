@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Awaaz: sign in</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Noto+Sans+Telugu:wght@400;700&family=Noto+Sans+Devanagari:wght@400;700&display=swap">
+  <link rel="stylesheet" href="/static/style.css">
+  <script>try { if (localStorage.getItem("awaaz-view") === "clear") document.documentElement.dataset.view = "clear"; } catch (e) {}</script>
+</head>
+<body>
+<header class="topbar"><div class="topbar-inner">
+  <a class="wordmark" href="/">Awaaz<span>.</span></a>
+  <span class="topbar-end"><span class="view-slot"></span><span class="lang-slot"></span></span>
+</div></header>
+<main class="page login-page">
+  <a class="page-back" id="page-back" href="/">‹ <span data-i18n="back"></span></a>
+  <div class="signed-in hidden" id="signed-in"></div>
+  <h1 data-i18n="login_h1"></h1>
+  <p class="hint" data-i18n="login_sub"></p>
+  <div class="role-tabs" role="tablist">
+    <button type="button" role="tab" data-role="centre" data-i18n="tab_centre"></button>
+    <button type="button" role="tab" data-role="volunteer" data-i18n="tab_volunteer"></button>
+    <button type="button" role="tab" data-role="resident" data-i18n="tab_resident"></button>
+  </div>
+
+  <div class="voice-box">
+    <button type="button" class="voice-guide" id="voice-guide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2.5" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0"/><path d="M12 18v3.5"/></svg> <span id="voice-guide-label" data-i18n="fill_by_voice"></span></button>
+    <p class="voice-line" id="voice-line" aria-live="polite"></p>
+  </div>
+
+  <form class="panel login-form" id="signin">
+    <p class="hint hidden" id="resident-note" data-i18n="resident_note"></p>
+    <label id="centre-row"><span data-i18n="care_home"></span>
+      <span class="with-mic"><select id="centre-choice"></select><button type="button" class="mic-mini" data-for="centre-choice" data-kind="choice" data-i18n-label="speak_field"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2.5" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0"/><path d="M12 18v3.5"/></svg></button></span></label>
+    <label id="phone-row"><span data-i18n="phone"></span>
+      <span class="with-mic"><input id="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="91000 00001"><button type="button" class="mic-mini" data-for="phone" data-kind="digits" data-i18n-label="speak_field"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2.5" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0"/><path d="M12 18v3.5"/></svg></button></span></label>
+    <label><span id="pin-label" data-i18n="pin"></span>
+      <span class="with-mic"><input id="pin" type="password" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" autocomplete="current-password" required><button type="button" class="mic-mini" data-for="pin" data-kind="digits" data-i18n-label="speak_field"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2.5" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0"/><path d="M12 18v3.5"/></svg></button></span></label>
+    <p class="form-error" id="signin-error" role="alert"></p>
+    <button id="signin-btn" data-i18n="sign_in"></button>
+    <button type="button" class="link-button hidden" id="show-register" data-i18n="new_volunteer"></button>
+  </form>
+
+  <form class="panel login-form hidden" id="pick-resident">
+    <label><span data-i18n="choose_resident"></span><span class="with-mic"><select id="resident-choice"></select><button type="button" class="mic-mini" data-for="resident-choice" data-kind="choice" data-i18n-label="speak_field"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2.5" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0"/><path d="M12 18v3.5"/></svg></button></span></label>
+    <p class="hint" data-i18n="say_number_or_name"></p>
+    <p class="form-error" id="pick-error" role="alert"></p>
+    <button data-i18n="set_up_phone"></button>
+  </form>
+
+  <form class="panel login-form hidden" id="register">
+    <label><span data-i18n="name"></span><span class="with-mic"><input id="r-name" required autocomplete="name"><button type="button" class="mic-mini" data-for="r-name" data-kind="text" data-i18n-label="speak_field"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2.5" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0"/><path d="M12 18v3.5"/></svg></button></span></label>
+    <div class="two">
+      <label><span data-i18n="state"></span><select id="r-state"></select></label>
+      <label><span data-i18n="city"></span><select id="r-city"></select></label>
+    </div>
+    <label><span data-i18n="college"></span><span class="with-mic"><select id="r-college-choice" required></select><button type="button" class="mic-mini" data-for="r-college-choice" data-kind="choice" data-i18n-label="speak_field"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2.5" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0"/><path d="M12 18v3.5"/></svg></button></span></label>
+    <label class="hidden" id="r-college-other-row"><span data-i18n="college_other_label"></span><span class="with-mic"><input id="r-college"><button type="button" class="mic-mini" data-for="r-college" data-kind="text" data-i18n-label="speak_field"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2.5" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0"/><path d="M12 18v3.5"/></svg></button></span></label>
+    <label><span data-i18n="ngo"></span><span class="with-mic"><select id="r-ngo-choice" required></select><button type="button" class="mic-mini" data-for="r-ngo-choice" data-kind="choice" data-i18n-label="speak_field"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2.5" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0"/><path d="M12 18v3.5"/></svg></button></span></label>
+    <label class="hidden" id="r-ngo-other-row"><span data-i18n="ngo_other_label"></span><span class="with-mic"><input id="r-ngo"><button type="button" class="mic-mini" data-for="r-ngo" data-kind="text" data-i18n-label="speak_field"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2.5" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0"/><path d="M12 18v3.5"/></svg></button></span></label>
+    <label><span data-i18n="phone"></span><span class="with-mic"><input id="r-phone" type="tel" inputmode="tel" required autocomplete="tel"><button type="button" class="mic-mini" data-for="r-phone" data-kind="digits" data-i18n-label="speak_field"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2.5" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0"/><path d="M12 18v3.5"/></svg></button></span></label>
+    <label><span data-i18n="choose_pin"></span><span class="with-mic"><input id="r-pin" type="password" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" required autocomplete="new-password"><button type="button" class="mic-mini" data-for="r-pin" data-kind="digits" data-i18n-label="speak_field"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2.5" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0"/><path d="M12 18v3.5"/></svg></button></span></label>
+    <p class="hint" data-i18n="register_note"></p>
+    <p class="form-error" id="register-error" role="alert"></p>
+    <button data-i18n="create_account"></button>
+    <button type="button" class="link-button" id="show-signin" data-i18n="have_account"></button>
+  </form>
+
+  <section class="demo-accounts">
+    <h2 data-i18n="demo_h"></h2>
+    <p class="hint" id="demo-pin"></p>
+    <div id="demo-list"></div>
+  </section>
+</main>
+<script src="/static/common.js"></script>
+<script src="/static/i18n.js"></script>
+<script src="/static/live.js"></script>
+<script src="/static/login.js"></script>
+</body>
+</html>

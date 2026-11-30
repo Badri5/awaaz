@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Awaaz: company and help by asking out loud</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Noto+Sans+Telugu:wght@400;700&family=Noto+Sans+Devanagari:wght@400;700&display=swap">
+  <link rel="stylesheet" href="/static/style.css">
+  <script>try { if (localStorage.getItem("awaaz-view") === "clear") document.documentElement.dataset.view = "clear"; } catch (e) {}</script>
+</head>
+<body>
+<header class="topbar"><div class="topbar-inner">
+  <a class="wordmark" href="/">Awaaz<span>.</span></a>
+  <nav><a href="/resident.html" data-i18n="nav_resident">Resident</a><a href="/centre.html" data-i18n="nav_centre">Care centre</a><a href="/volunteer.html" data-i18n="nav_volunteer">Volunteer</a></nav>
+  <span class="topbar-end"><span class="mode" id="mode"></span><span class="view-slot"></span><span class="lang-slot"></span><a class="signin-link" id="account-link" href="/login.html" data-i18n="sign_in"></a></span>
+</div></header>
+<section class="hero"><div class="hero-inner">
+  <div>
+    <h1 data-i18n="home_h1"></h1>
+    <p data-i18n="home_p"></p>
+  </div>
+  <div class="spoken">
+    <div class="said" lang="te">Sunday carrom ఆడడానికి ఎవరైనా వస్తారా?</div>
+    <div class="means" data-i18n="home_means"></div>
+    <div class="becomes"><b data-i18n="home_becomes"></b><br><span class="muted" data-i18n="home_becomes_meta"></span></div>
+  </div>
+</div></section>
+<main class="page">
+  <div class="roles">
+    <a class="role" href="/resident.html"><b data-i18n="nav_resident"></b><span data-i18n="role_resident"></span></a>
+    <a class="role" href="/centre.html"><b data-i18n="nav_centre"></b><span data-i18n="role_centre"></span></a>
+    <a class="role" href="/volunteer.html"><b data-i18n="nav_volunteer"></b><span data-i18n="role_volunteer"></span></a>
+  </div>
+  <h2 data-i18n="try_h"></h2>
+  <ol class="steps">
+    <li data-i18n-html="try_1"></li>
+    <li data-i18n-html="try_2"></li>
+    <li data-i18n-html="try_3"></li>
+    <li data-i18n-html="try_4"></li>
+  </ol>
+  <p class="muted" data-i18n="home_note"></p>
+</main>
+<div class="toast" id="toast" role="status"></div>
+<script src="/static/common.js"></script>
+<script src="/static/i18n.js"></script>
+<script>
+showMode(document.getElementById("mode"));
+// One button: "Sign in" when nobody is signed in on this browser, otherwise "Accounts (n)", which opens the
+// sign-in page listing each account with Open and Sign out.
+async function homeAccounts() {
+  let n = 0;
+  for (const role of ["centre", "volunteer", "resident"]) {
+    const token = tokenFor(role);
+    if (!token) continue;
+    try { await api("/api/me", { headers: { "Content-Type": "application/json", Authorization: `Bearer ${token}` } }); n++; }
+    catch (e) { saveToken(role, null); }
+  }
+  const link = document.getElementById("account-link");
+  link.dataset.i18n = n ? "accounts" : "sign_in";
+  link.textContent = n ? `${tr("accounts")} (${n})` : tr("sign_in");
+}
+homeAccounts();
+document.addEventListener("awaaz-lang", homeAccounts);
+</script>
+</body>
+</html>

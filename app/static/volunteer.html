@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Awaaz: volunteer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Noto+Sans+Telugu:wght@400;700&family=Noto+Sans+Devanagari:wght@400;700&display=swap">
+  <link rel="stylesheet" href="/static/style.css">
+  <script>try { if (localStorage.getItem("awaaz-view") === "clear") document.documentElement.dataset.view = "clear"; } catch (e) {}</script>
+</head>
+<body data-role="volunteer">
+<header class="topbar"><div class="topbar-inner">
+  <a class="wordmark" href="/">Awaaz<span>.</span></a>
+  <nav><a href="/resident.html" data-i18n="nav_resident">Resident</a><a href="/centre.html" data-i18n="nav_centre">Care centre</a><a href="/volunteer.html" class="active" data-i18n="nav_volunteer">Volunteer</a></nav>
+  <span class="topbar-end"><span class="mode" id="mode"></span><span class="view-slot"></span><span class="lang-slot"></span><span class="account-slot"></span></span>
+</div></header>
+<main class="page">
+  <div class="page-head">
+    <h1 data-i18n="volunteer_h1"></h1>
+  </div>
+  <div class="profile" id="profile"></div>
+
+  <h2 id="near-title"></h2>
+  <div class="row" style="margin-bottom:14px">
+    <select id="state-filter" aria-label="State"></select>
+    <select id="city-filter" aria-label="City"></select>
+    <select id="filter" aria-label="Show">
+      <option value="" data-i18n="everything"></option>
+      <option value="event" data-i18n="events"></option>
+      <option value="need" data-i18n="needs"></option>
+    </select>
+  </div>
+  <div class="feed" id="feed"></div>
+
+  <h2 data-i18n="suggest_h"></h2>
+  <form class="panel" id="suggest">
+    <p class="hint" style="margin-top:0" data-i18n="suggest_hint"></p>
+    <div class="row">
+      <select id="suggest-centre" aria-label="Centre"></select>
+      <input id="suggest-text" size="38" data-i18n-ph="suggest_ph" required>
+      <button type="button" class="secondary" id="suggest-mic" data-i18n="speak"></button>
+      <button data-i18n="send_for_approval"></button>
+    </div>
+  </form>
+
+  <h2 data-i18n="activity_h"></h2>
+  <div class="split">
+    <div class="panel"><div class="title" data-i18n="joined"></div><div id="joined"></div></div>
+    <div class="panel"><div class="title" data-i18n="points_earned"></div><div id="history"></div></div>
+  </div>
+</main>
+<div class="toast" id="toast" role="status"></div>
+<script src="/static/common.js"></script>
+<script src="/static/i18n.js"></script>
+<script src="/static/volunteer.js"></script>
+</body>
+</html>

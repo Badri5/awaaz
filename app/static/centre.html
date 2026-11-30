@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Awaaz: care centre</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Noto+Sans+Telugu:wght@400;700&family=Noto+Sans+Devanagari:wght@400;700&display=swap">
+  <link rel="stylesheet" href="/static/style.css">
+  <script>try { if (localStorage.getItem("awaaz-view") === "clear") document.documentElement.dataset.view = "clear"; } catch (e) {}</script>
+</head>
+<body data-role="centre">
+<header class="topbar"><div class="topbar-inner">
+  <a class="wordmark" href="/">Awaaz<span>.</span></a>
+  <nav><a href="/resident.html" data-i18n="nav_resident">Resident</a><a href="/centre.html" class="active" data-i18n="nav_centre">Care centre</a><a href="/volunteer.html" data-i18n="nav_volunteer">Volunteer</a></nav>
+  <span class="topbar-end"><span class="mode" id="mode"></span><span class="view-slot"></span><span class="lang-slot"></span><span class="account-slot"></span></span>
+</div></header>
+<main class="page">
+  <div class="page-head">
+    <h1 data-i18n="centre_h1"></h1>
+    <a class="btn secondary-btn" href="/login.html?role=resident" data-i18n="setup_resident_phone"></a>
+  </div>
+  <div class="profile" id="profile"></div>
+  <div class="notice hidden" id="child-rule" data-i18n="child_rule"></div>
+
+  <section id="emergencies" style="margin-top:20px"></section>
+
+  <h2><span data-i18n="waiting_h"></span> <span class="count" id="pending-count"></span></h2>
+  <p class="hint" style="margin-top:-6px" data-i18n="waiting_hint"></p>
+  <div id="pending"></div>
+
+  <h2><span data-i18n="approved_h"></span> <span class="count" id="approved-count"></span></h2>
+  <div id="approved"></div>
+
+  <h2 data-i18n="completed_h"></h2>
+  <div id="completed"></div>
+</main>
+<div class="toast" id="toast" role="status"></div>
+<script src="/static/common.js"></script>
+<script src="/static/i18n.js"></script>
+<script src="/static/centre.js"></script>
+</body>
+</html>

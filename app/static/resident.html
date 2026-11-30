@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#181f4d">
+  <title>Awaaz</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Noto+Sans+Telugu:wght@400;700&family=Noto+Sans+Devanagari:wght@400;700&display=swap">
+  <link rel="stylesheet" href="/static/style.css">
+  <script>try { if (localStorage.getItem("awaaz-view") === "clear") document.documentElement.dataset.view = "clear"; } catch (e) {}</script>
+</head>
+<body class="senior" data-role="resident">
+<!-- Resident screen: built for elderly users. One big button, large text, no menus. -->
+<main class="resident">
+  <div class="resident-top">
+    <a class="back-link" href="/" id="back-link" aria-label="Back to the home page">‹ Back</a>
+    <span class="wordmark">Awaaz<span>.</span></span>
+    <span class="top-actions">
+      <span class="view-slot" data-compact="1"></span>
+      <button type="button" class="lang-chip" id="lang-chip" aria-label="Language / భాష / भाषा"></button>
+      <button type="button" class="lang-chip sign-out-chip" id="sign-out" aria-label="Sign out">Sign out</button>
+    </span>
+  </div>
+
+  <!-- First use: choose language by tapping one big button -->
+  <section id="lang-step" class="hidden">
+    <div class="bubble">ఏ భాష? / कौन सी भाषा? / Which language?</div>
+    <div class="lang-choices">
+      <button data-lang="te">తెలుగు</button>
+      <button data-lang="hi">हिन्दी</button>
+      <button data-lang="en">English</button>
+    </div>
+  </section>
+
+  <section id="talk-step" class="hidden">
+    <div class="bubble" id="bubble" aria-live="polite"></div>
+    <div class="heard" id="heard"></div>
+
+    <button class="mic" id="mic" aria-label="Microphone"></button>
+    <div><span class="mic-state" id="mic-state" aria-live="polite"></span></div>
+
+    <div class="answer-choices hidden" id="yesno">
+      <button class="ok" id="yes"></button>
+      <button class="bad" id="no"></button>
+    </div>
+
+    <div class="emergency hidden" id="emergency">
+      <div class="bubble" id="emergency-text"></div>
+      <a class="btn" id="call-staff" href="tel:+919000000001"></a>
+      <a class="btn" id="call-108" href="tel:108"></a>
+    </div>
+
+    <div class="pictures-title" id="pictures-title"></div>
+    <div class="pictures" id="pictures">
+      <button data-text="I would like someone to talk to" data-key="company"><span>🗣️</span><b></b></button>
+      <button data-text="Can someone play carrom with us" data-key="games"><span>🎲</span><b></b></button>
+      <button data-text="We would like to sing songs together" data-key="music"><span>🎵</span><b></b></button>
+      <button data-text="My medicines are finished" data-key="medicines"><span>💊</span><b></b></button>
+      <button data-text="We need winter blankets" data-key="clothes"><span>🧥</span><b></b></button>
+    </div>
+
+    <h2 id="requests-title"></h2>
+    <div id="my-requests"></div>
+  </section>
+
+  <!-- Kept out of the way: only for centre staff setting up a phone, and for the demo -->
+  <details class="staff-settings">
+    <summary data-i18n="staff_settings">Staff settings</summary>
+    <p class="status-line" id="device-owner"></p>
+    <div class="row">
+      <a class="btn secondary-btn" href="/login.html?role=resident" data-i18n="setup_another">Set up for another resident</a>
+      <button class="secondary" id="remove-device" data-i18n="remove_phone">Remove this phone</button>
+    </div>
+    <div class="row">
+      <label><span data-i18n="microphone">Microphone</span> <select id="mic-device"><option value="" data-i18n="default_mic">Default microphone</option></select></label>
+      <label><span data-i18n="voice">Voice</span> <select id="voice-choice"><option value="female" data-i18n="female">Female</option><option value="male" data-i18n="male">Male</option></select></label>
+    </div>
+    <div class="row">
+      <button class="secondary" id="test-sound" data-i18n="test_sound">Test sound</button>
+      <button class="secondary" id="system-check" data-i18n="system_check">System check</button>
+      <button class="secondary" id="change-lang" data-i18n="change_language">Change language</button>
+    </div>
+    <form id="type-form" class="row">
+      <input id="typed" size="30" data-i18n-ph="type_here" placeholder="No microphone? Type the request here">
+      <button data-i18n="send">Send</button>
+    </form>
+    <div id="check-results" class="check-results"></div>
+    <p class="status-line"><a href="/" data-i18n="nav_home">Demo home</a> &nbsp; <a href="/centre.html" data-i18n="nav_centre">Centre</a> &nbsp; <a href="/volunteer.html" data-i18n="nav_volunteer">Volunteer</a></p>
+    <p class="status-line" id="mode"></p>
+    <p class="status-line" id="mic-status" data-i18n="mic_none">Last microphone result: none yet</p>
+    <p class="status-line" id="voice-status" data-i18n="voice_none">Voice: not used yet</p>
+  </details>
+</main>
+<div class="toast" id="toast" role="status"></div>
+<script src="/static/common.js"></script>
+<script src="/static/i18n.js"></script>
+<script src="/static/live.js"></script>
+<script src="/static/resident.js"></script>
+</body>
+</html>
