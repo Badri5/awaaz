@@ -19,10 +19,20 @@
     <span class="wordmark">Awaaz<span>.</span></span>
     <span class="top-actions">
       <span class="view-slot" data-compact="1"></span>
+      <button type="button" class="lang-chip news-chip" id="news-chip" aria-label="Messages"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg><span class="news-count" id="news-count" hidden></span></button>
       <button type="button" class="lang-chip" id="lang-chip" aria-label="Language / భాష / भाषा"></button>
       <button type="button" class="lang-chip sign-out-chip" id="sign-out" aria-label="Sign out">Sign out</button>
     </span>
   </div>
+
+  <div class="today" id="today" aria-live="off"></div>
+
+  <!-- Messages from the care home, in big text, with a button that reads them aloud -->
+  <section class="news hidden" id="news" aria-labelledby="news-title">
+    <div class="news-head"><h2 id="news-title"></h2><button type="button" class="secondary" id="news-close"></button></div>
+    <button type="button" class="read-aloud" id="read-aloud"></button>
+    <ul class="news-list" id="news-list"></ul>
+  </section>
 
   <!-- First use: choose language by tapping one big button -->
   <section id="lang-step" class="hidden">

@@ -1,5 +1,6 @@
 """Awaaz API: voice requests from care centres, centre approvals, and volunteer participation."""
 import asyncio
+import json
 import os
 import secrets
 import time
@@ -209,6 +210,13 @@ def resident_context(resident_id):
     return dict(res), {"name": res["name"], "centre": res["centre"], "city": res["city"], "requests": summary}
 
 
+def notify(c, kind, centre_id=None, volunteer_id=None, **params):
+    """Add a message to a care centre's or a volunteer's inbox (the bell). Stored as a kind plus details, so each
+    reader sees it in their own language."""
+    c.execute("INSERT INTO inbox (centre_id, volunteer_id, kind, params) VALUES (?,?,?,?)",
+              (centre_id, volunteer_id, kind, json.dumps(params, ensure_ascii=False)))
+
+
 def save_request(res, action, text, language):
     """Create a pending request from a conversation, ignoring the same request made again within 10 minutes."""
     with connect() as c:
@@ -221,6 +229,7 @@ def save_request(res, action, text, language):
             " language, original_text, status) VALUES (?,?,?,?,?,?,?,?,?,?,?, 'pending')",
             (res["centre_id"], res["id"], action["kind"], action["category"], action["title"], action.get("day"),
              action.get("time"), action.get("people"), action.get("urgency") or "low", language, text))
+        notify(c, "new_request", centre_id=res["centre_id"], who=res["name"], title=action["title"])
         return {"id": cur.lastrowid, "title": action["title"]}
 
 
@@ -229,6 +238,7 @@ def save_emergency(res, text, language):
         c.execute("INSERT INTO requests (centre_id, resident_id, kind, category, title, urgency, language,"
                   " original_text, status) VALUES (?,?,?,?,?,?,?,?, 'emergency')",
                   (res["centre_id"], res["id"], "event", "other", "Possible emergency", "high", language, text))
+        notify(c, "emergency", centre_id=res["centre_id"], who=res["name"], text=text[:140])
 
 
 # ---------- Gemini Live: real-time voice conversation ----------
@@ -568,6 +578,10 @@ def create_request(body: RequestIn):
             (res["centre_id"], body.resident_id, body.kind or "event", body.category or "conversation",
              body.title or "Help needed", body.day, body.time, body.people, body.urgency, body.language,
              body.text, status))
+        if status == "emergency":
+            notify(c, "emergency", centre_id=res["centre_id"], who=res["name"], text=body.text[:140])
+        else:
+            notify(c, "new_request", centre_id=res["centre_id"], who=res["name"], title=body.title or "Help needed")
         return {"id": cur.lastrowid, "status": status}
 
 
@@ -604,6 +618,7 @@ def approve(rid: int, body: ApproveIn, authorization: Optional[str] = Header(Non
         if req["suggested_by"]:
             c.execute("INSERT INTO points (volunteer_id, amount, reason) VALUES (?,?,?)",
                       (req["suggested_by"], POINTS_PER_SUGGESTION, f"Suggested need approved: {req['title']}"))
+            notify(c, "suggestion_approved", volunteer_id=req["suggested_by"], title=req["title"], points=POINTS_PER_SUGGESTION)
     return {"ok": True}
 
 
@@ -647,6 +662,7 @@ def check_in(pid: int, body: CheckInIn, authorization: Optional[str] = Header(No
         amount = POINTS_PER_NEED if p["kind"] == "need" else int(hours * POINTS_PER_HOUR)
         c.execute("INSERT INTO points (volunteer_id, amount, reason) VALUES (?,?,?)",
                   (p["volunteer_id"], amount, f"{p['title']} ({hours:g} hours)"))
+        notify(c, "checked_in", volunteer_id=p["volunteer_id"], title=p["title"], points=amount, hours=hours)
     return {"ok": True, "points": amount}
 
 
@@ -683,6 +699,10 @@ def save_rating(c, rid, resident_id, rating, text=None):
         raise HTTPException(400, "Rating must be 1, 2 or 3")
     c.execute("UPDATE requests SET rating = ?, feedback = COALESCE(?, feedback) WHERE id = ?",
               (rating, (text or "").strip() or None, rid))
+    who = c.execute("SELECT name FROM residents WHERE id = ?", (resident_id,)).fetchone()["name"]
+    notify(c, "rated", centre_id=req["centre_id"], who=who, title=req["title"], rating=rating)
+    for v in c.execute("SELECT volunteer_id FROM participations WHERE request_id = ? AND status = 'checked_in'", (rid,)):
+        notify(c, "visit_rated", volunteer_id=v[0], title=req["title"], rating=rating)
     return dict(req)
 
 
@@ -699,6 +719,40 @@ def rate(rid: int, body: RatingIn, authorization: Optional[str] = Header(None)):
 def feedback(rid: int, body: ReplyIn):
     with connect() as c:
         c.execute("UPDATE requests SET feedback = ? WHERE id = ?", (body.text.strip(), rid))
+    return {"ok": True}
+
+
+@app.get("/api/inbox")
+def inbox(authorization: Optional[str] = Header(None)):
+    """The bell: the newest 30 messages for whoever is signed in, with how many are unread."""
+    s = session_of(authorization)
+    if not s:
+        raise HTTPException(401, "Please sign in again.")
+    with connect() as c:
+        if s["role"] == "resident":
+            items = rows(c.execute("SELECT id, message, read, created_at FROM notifications WHERE resident_id = ?"
+                                   " ORDER BY id DESC LIMIT 30", (s["resident_id"],)))
+        else:
+            column, value = ("centre_id", s["centre_id"]) if s["role"] == "centre" else ("volunteer_id", s["volunteer_id"])
+            items = rows(c.execute(f"SELECT id, kind, params, read, created_at FROM inbox WHERE {column} = ?"
+                                   " ORDER BY id DESC LIMIT 30", (value,)))
+            for i in items:
+                i["params"] = json.loads(i["params"])
+    return {"items": items, "unread": sum(1 for i in items if not i["read"])}
+
+
+@app.post("/api/inbox/read")
+def inbox_read(authorization: Optional[str] = Header(None)):
+    s = session_of(authorization)
+    if not s:
+        raise HTTPException(401, "Please sign in again.")
+    with connect() as c:
+        if s["role"] == "resident":
+            c.execute("UPDATE notifications SET read = 1 WHERE resident_id = ?", (s["resident_id"],))
+        elif s["role"] == "centre":
+            c.execute("UPDATE inbox SET read = 1 WHERE centre_id = ?", (s["centre_id"],))
+        else:
+            c.execute("UPDATE inbox SET read = 1 WHERE volunteer_id = ?", (s["volunteer_id"],))
     return {"ok": True}
 
 
@@ -757,6 +811,10 @@ def join(rid: int, authorization: Optional[str] = Header(None)):
         status = "confirmed" if joined < (req["volunteer_limit"] or 1) else "waitlist"
         c.execute("INSERT INTO participations (request_id, volunteer_id, status) VALUES (?,?,?)",
                   (rid, vol["id"], status))
+        centre = c.execute("SELECT name FROM centres WHERE id = ?", (req["centre_id"],)).fetchone()["name"]
+        notify(c, "volunteer_joined", centre_id=req["centre_id"], name=vol["name"], title=req["title"], status=status)
+        notify(c, "you_joined", volunteer_id=vol["id"], title=req["title"], centre=centre, status=status,
+               day=req["day"], time=req["time"])
         if status == "confirmed" and req["resident_id"]:
             res = c.execute("SELECT language FROM residents WHERE id = ?", (req["resident_id"],)).fetchone()
             message = parser.msg(res["language"], "joined", name=vol["name"], when=parser.when(dict(req)))
@@ -785,6 +843,8 @@ def suggest(body: SuggestIn, authorization: Optional[str] = Header(None)):
             " original_text, status) VALUES (?,?,?,?,?,?,?,?,?, 'pending')",
             (body.centre_id, s["volunteer_id"], "need", category, title, parsed.get("people"),
              parsed.get("urgency", "low"), parsed["language"], text))
+        who = c.execute("SELECT name FROM volunteers WHERE id = ?", (s["volunteer_id"],)).fetchone()["name"]
+        notify(c, "suggestion", centre_id=body.centre_id, who=who, title=title)
         return {"id": cur.lastrowid}
 
 

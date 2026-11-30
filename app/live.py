@@ -11,7 +11,13 @@ import os
 import urllib.error
 import urllib.request
 
-API_KEY = (os.environ.get("GEMINI_API_KEY") or "").strip()
+def real_key(value):
+    """A key copied straight from .env.example ("your_..._here") counts as not set, so the app starts in basic mode."""
+    value = (value or "").strip()
+    return "" if not value or value.lower().startswith("your") or value.lower().endswith("here") else value
+
+
+API_KEY = real_key(os.environ.get("GEMINI_API_KEY"))
 MODEL = os.environ.get("GEMINI_LIVE_MODEL", "gemini-3.8-live")
 API = "https://generativelanguage.googleapis.com/v1beta"
 WS = "wss://generativelanguage.googleapis.com/ws/google.ai.generativelanguage.v1beta.GenerativeService"

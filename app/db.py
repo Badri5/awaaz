@@ -73,6 +73,17 @@ CREATE TABLE IF NOT EXISTS notifications (
     message TEXT NOT NULL,
     seen INTEGER NOT NULL DEFAULT 0
 );
+CREATE TABLE IF NOT EXISTS inbox (
+    id INTEGER PRIMARY KEY,
+    centre_id INTEGER REFERENCES centres(id),        -- for a care centre's staff
+    volunteer_id INTEGER REFERENCES volunteers(id),  -- or for one volunteer
+    kind TEXT NOT NULL,                              -- new_request, emergency, joined, checked_in, rated, ...
+    params TEXT NOT NULL DEFAULT '{}',               -- JSON; the page words it in the reader's language
+    read INTEGER NOT NULL DEFAULT 0,
+    created_at TEXT NOT NULL DEFAULT (datetime('now'))
+);
+CREATE TRIGGER IF NOT EXISTS notification_time AFTER INSERT ON notifications WHEN NEW.created_at IS NULL
+BEGIN UPDATE notifications SET created_at = datetime('now') WHERE id = NEW.id; END;
 CREATE TABLE IF NOT EXISTS accounts (
     id INTEGER PRIMARY KEY,
     role TEXT NOT NULL,              -- centre | volunteer
@@ -92,6 +103,7 @@ CREATE TABLE IF NOT EXISTS sessions (
 
 # Columns added after the first release; added to existing databases on start.
 MIGRATIONS = {"requests": [("rating", "INTEGER")],  # 3 = good, 2 = okay, 1 = not good
+              "notifications": [("created_at", "TEXT"), ("read", "INTEGER NOT NULL DEFAULT 0")],
               "centres": [("state", "TEXT"), ("city_id", "TEXT")],
               "volunteers": [("phone", "TEXT"), ("city_id", "TEXT"), ("ngo", "TEXT")]}
 DEMO_PIN = "1234"
@@ -220,8 +232,10 @@ def _seed(conn):
 def init_db():
     """Create tables, upgrade older databases, and load demo data."""
     with connect() as conn:
-        conn.executescript(SCHEMA)
+        # Older databases: add new columns before the schema's trigger refers to them.
+        conn.executescript(SCHEMA.split("CREATE TRIGGER")[0])
         _migrate(conn)
+        conn.executescript(SCHEMA)
         _seed(conn)
         _migrate(conn)  # fill state for newly added centres
 

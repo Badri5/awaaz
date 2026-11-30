@@ -62,7 +62,8 @@ async function loadFeed() {
     const card = el(`<div class="tile">
       <div class="icon">${ICON[q.category] || "🤝"}</div>
       <div class="title">${esc(q.title)}</div>
-      <div><b>${esc(trWhen(q.day, q.time))}</b></div>
+      <div><b>${esc(trWhen(q.day, q.time, q.created_at))}</b></div>
+      <div class="hint posted">${esc(tr("posted_on", { when: fmtWhen(q.created_at, uiLang) }))}</div>
       <div class="muted">${esc(q.centre)}${q.centre_verified ? ` <span class="verified">${esc(tr("verified_centre"))}</span>` : ""}<br>${esc(q.address)}</div>
       <div class="quote">“${esc(q.original_text)}”</div>
       ${q.centre_kind === "childrens_home" ? `<div class="hint">${esc(tr("with_staff"))}</div>` : ""}

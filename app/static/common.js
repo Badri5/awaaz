@@ -306,3 +306,40 @@ async function showMode(target) {
     target.classList.toggle("ai", s.ai_enabled);
   } catch (e) { target.textContent = ""; }
 }
+
+// ---------- Dates and times, in each reader's language ----------
+const LOCALES = { en: "en-IN", te: "te-IN", hi: "hi-IN" };
+const WEEKDAYS = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+// The database keeps UTC times like "2026-11-30 14:11:05"; show them in the device's own time zone.
+function parseUtc(s) {
+  if (!s) return null;
+  const d = new Date(String(s).replace(" ", "T") + (/[zZ]|[+-]\d\d:?\d\d$/.test(s) ? "" : "Z"));
+  return isNaN(d) ? null : d;
+}
+function fmt(d, lang, options) { return new Intl.DateTimeFormat(LOCALES[lang] || "en-IN", options).format(d); }
+// "30 Nov, 7:41 pm"
+function fmtWhen(s, lang) {
+  const d = parseUtc(s);
+  return d ? fmt(d, lang, { day: "numeric", month: "short", hour: "numeric", minute: "2-digit" }) : "";
+}
+// A request for "Saturday" made on Monday 30 Nov means Saturday 5 Dec: "Sat, 5 Dec".
+function dayDate(day, createdAt, lang) {
+  if (!day) return "";
+  const base = parseUtc(createdAt) || new Date();
+  const i = WEEKDAYS.indexOf(day);
+  let d = null;
+  if (i >= 0) { d = new Date(base); d.setDate(d.getDate() + ((i - d.getDay() + 7) % 7)); }
+  else if (day === "Today" || day === "Daily") d = day === "Today" ? base : null;
+  else if (day === "Tomorrow") { d = new Date(base); d.setDate(d.getDate() + 1); }
+  return d ? fmt(d, lang, { weekday: "short", day: "numeric", month: "short" }) : "";
+}
+// "5 min ago", "2 hours ago", "yesterday", in the reader's language.
+function ago(s, lang) {
+  const d = parseUtc(s);
+  if (!d) return "";
+  const secs = Math.round((d - Date.now()) / 1000), rtf = new Intl.RelativeTimeFormat(LOCALES[lang] || "en-IN", { numeric: "auto" });
+  for (const [unit, size] of [["day", 86400], ["hour", 3600], ["minute", 60]]) if (Math.abs(secs) >= size) return rtf.format(Math.round(secs / size), unit);
+  return rtf.format(0, "minute");
+}
+// "Monday, 30 November, 7:41 pm"
+function clockText(lang) { return fmt(new Date(), lang, { weekday: "long", day: "numeric", month: "long", hour: "numeric", minute: "2-digit" }); }

@@ -3,7 +3,13 @@
 // ("awaaz-resident-lang"), chosen by the resident with the big buttons, so staff settings never change it.
 const WORDS = {
   en: {
-    nav_resident: "Resident", nav_centre: "Care centre", nav_volunteer: "Volunteer", sign_out: "Sign out", language: "Language", ngo: "NGO or organisation", choose_ngo: "Choose one", ngo_other: "Other (type it)", ngo_other_label: "Organisation name", ngo_none: "Not applicable (I volunteer on my own)", not_student: "Not a student", via: "via {ngo}", rating_3: "Good", rating_2: "Okay", rating_1: "Not good", resident_rated: "Resident rated it:", happy_visits: "residents' ratings", no_ratings: "no ratings yet", accounts: "Accounts", back: "Back", care_home: "Care home", voice_centre: "Which care home? Please say its name.", voice_stop: "Stop voice", voice_connecting: "Connecting…", clear_view: "Clear view", staff_settings: "Staff settings", setup_another: "Set up for another resident", remove_phone: "Remove this phone", microphone: "Microphone",
+    nav_resident: "Resident", nav_centre: "Care centre", nav_volunteer: "Volunteer", sign_out: "Sign out", language: "Language", notifications: "Messages", no_messages: "No messages yet.", asked_on: "Asked {when}", posted_on: "Posted {when}",
+    n_new_request: "{who} asked: {title}", n_emergency: "⚠ Possible emergency: {who}: “{text}”",
+    n_volunteer_joined: "{name} joined “{title}”", n_volunteer_waitlist: "{name} is on the waitlist for “{title}”",
+    n_you_joined: "You're in: “{title}” at {centre}, {when}", n_you_waitlist: "You're on the waitlist for “{title}” at {centre}",
+    n_checked_in: "Checked in for “{title}”: +{points} points", n_rated: "{who} rated “{title}”: {rating}",
+    n_visit_rated: "A resident rated your visit “{title}”: {rating}", n_suggestion: "{who} suggested: {title}",
+    n_suggestion_approved: "Your suggestion was approved: {title} (+{points} points)", ngo: "NGO or organisation", choose_ngo: "Choose one", ngo_other: "Other (type it)", ngo_other_label: "Organisation name", ngo_none: "Not applicable (I volunteer on my own)", not_student: "Not a student", via: "via {ngo}", rating_3: "Good", rating_2: "Okay", rating_1: "Not good", resident_rated: "Resident rated it:", happy_visits: "residents' ratings", no_ratings: "no ratings yet", accounts: "Accounts", back: "Back", care_home: "Care home", voice_centre: "Which care home? Please say its name.", voice_stop: "Stop voice", voice_connecting: "Connecting…", clear_view: "Clear view", staff_settings: "Staff settings", setup_another: "Set up for another resident", remove_phone: "Remove this phone", microphone: "Microphone",
     default_mic: "Default microphone", voice: "Voice", female: "Female", male: "Male", test_sound: "Test sound", system_check: "System check",
     change_language: "Change language", type_here: "No microphone? Type the request here", send: "Send", nav_home: "Home",
     mic_none: "Last microphone result: none yet", voice_none: "Voice: not used yet",
@@ -65,7 +71,13 @@ const WORDS = {
     Sunday: "Sunday", Monday: "Monday", Tuesday: "Tuesday", Wednesday: "Wednesday", Thursday: "Thursday", Friday: "Friday", Saturday: "Saturday", Daily: "Daily", Today: "Today", Tomorrow: "Tomorrow",
   },
   te: {
-    nav_resident: "నివాసి", nav_centre: "సంరక్షణ కేంద్రం", nav_volunteer: "వాలంటీర్", sign_out: "సైన్ అవుట్", language: "భాష", ngo: "NGO లేదా సంస్థ", choose_ngo: "ఒకటి ఎంచుకోండి", ngo_other: "ఇతర (టైప్ చేయండి)", ngo_other_label: "సంస్థ పేరు", ngo_none: "వర్తించదు (నేను సొంతంగా చేస్తాను)", not_student: "విద్యార్థి కాదు", via: "{ngo} ద్వారా", rating_3: "బాగుంది", rating_2: "పరవాలేదు", rating_1: "బాగోలేదు", resident_rated: "నివాసి రేటింగ్:", happy_visits: "నివాసుల రేటింగ్‌లు", no_ratings: "ఇంకా రేటింగ్‌లు లేవు", accounts: "ఖాతాలు", back: "వెనుకకు", care_home: "సంరక్షణ కేంద్రం", voice_centre: "ఏ సంరక్షణ కేంద్రం? దయచేసి పేరు చెప్పండి.", voice_stop: "మాట ఆపండి", voice_connecting: "కలుపుతున్నాను…", clear_view: "స్పష్టమైన రంగులు", staff_settings: "సిబ్బంది సెట్టింగ్‌లు", setup_another: "వేరే నివాసికి సెటప్ చేయండి", remove_phone: "ఈ ఫోన్ తీసివేయండి", microphone: "మైక్రోఫోన్",
+    nav_resident: "నివాసి", nav_centre: "సంరక్షణ కేంద్రం", nav_volunteer: "వాలంటీర్", sign_out: "సైన్ అవుట్", language: "భాష", notifications: "సందేశాలు", no_messages: "ఇంకా సందేశాలు లేవు.", asked_on: "{when} న అడిగారు", posted_on: "{when} న పెట్టారు",
+    n_new_request: "{who} అడిగారు: {title}", n_emergency: "⚠ అత్యవసరం కావచ్చు: {who}: “{text}”",
+    n_volunteer_joined: "{name} “{title}” లో చేరారు", n_volunteer_waitlist: "{name} “{title}” వెయిట్‌లిస్ట్‌లో ఉన్నారు",
+    n_you_joined: "మీరు చేరారు: “{title}”, {centre}, {when}", n_you_waitlist: "మీరు “{title}” ({centre}) వెయిట్‌లిస్ట్‌లో ఉన్నారు",
+    n_checked_in: "“{title}” హాజరు: +{points} పాయింట్లు", n_rated: "{who} “{title}” కి రేటింగ్: {rating}",
+    n_visit_rated: "మీ సందర్శన “{title}” కి నివాసి రేటింగ్: {rating}", n_suggestion: "{who} సూచించారు: {title}",
+    n_suggestion_approved: "మీ సూచన ఆమోదించబడింది: {title} (+{points} పాయింట్లు)", ngo: "NGO లేదా సంస్థ", choose_ngo: "ఒకటి ఎంచుకోండి", ngo_other: "ఇతర (టైప్ చేయండి)", ngo_other_label: "సంస్థ పేరు", ngo_none: "వర్తించదు (నేను సొంతంగా చేస్తాను)", not_student: "విద్యార్థి కాదు", via: "{ngo} ద్వారా", rating_3: "బాగుంది", rating_2: "పరవాలేదు", rating_1: "బాగోలేదు", resident_rated: "నివాసి రేటింగ్:", happy_visits: "నివాసుల రేటింగ్‌లు", no_ratings: "ఇంకా రేటింగ్‌లు లేవు", accounts: "ఖాతాలు", back: "వెనుకకు", care_home: "సంరక్షణ కేంద్రం", voice_centre: "ఏ సంరక్షణ కేంద్రం? దయచేసి పేరు చెప్పండి.", voice_stop: "మాట ఆపండి", voice_connecting: "కలుపుతున్నాను…", clear_view: "స్పష్టమైన రంగులు", staff_settings: "సిబ్బంది సెట్టింగ్‌లు", setup_another: "వేరే నివాసికి సెటప్ చేయండి", remove_phone: "ఈ ఫోన్ తీసివేయండి", microphone: "మైక్రోఫోన్",
     default_mic: "డిఫాల్ట్ మైక్రోఫోన్", voice: "గొంతు", female: "స్త్రీ", male: "పురుషుడు", test_sound: "శబ్దం పరీక్ష", system_check: "సిస్టమ్ చెక్",
     change_language: "భాష మార్చండి", type_here: "మైక్ లేదా? అభ్యర్థన ఇక్కడ టైప్ చేయండి", send: "పంపండి", nav_home: "హోమ్",
     mic_none: "చివరి మైక్ ఫలితం: ఇంకా లేదు", voice_none: "గొంతు: ఇంకా వాడలేదు",
@@ -124,7 +136,13 @@ const WORDS = {
     Sunday: "ఆదివారం", Monday: "సోమవారం", Tuesday: "మంగళవారం", Wednesday: "బుధవారం", Thursday: "గురువారం", Friday: "శుక్రవారం", Saturday: "శనివారం", Daily: "ప్రతిరోజూ", Today: "ఈరోజు", Tomorrow: "రేపు",
   },
   hi: {
-    nav_resident: "निवासी", nav_centre: "देखभाल केंद्र", nav_volunteer: "वॉलंटियर", sign_out: "साइन आउट", language: "भाषा", ngo: "NGO या संस्था", choose_ngo: "एक चुनिए", ngo_other: "अन्य (लिखिए)", ngo_other_label: "संस्था का नाम", ngo_none: "लागू नहीं (मैं ख़ुद सेवा करता/करती हूँ)", not_student: "छात्र नहीं", via: "{ngo} के ज़रिए", rating_3: "अच्छा", rating_2: "ठीक-ठाक", rating_1: "अच्छा नहीं", resident_rated: "निवासी की रेटिंग:", happy_visits: "निवासियों की रेटिंग", no_ratings: "अभी कोई रेटिंग नहीं", accounts: "खाते", back: "वापस", care_home: "देखभाल केंद्र", voice_centre: "कौन सा देखभाल केंद्र? कृपया नाम बोलिए.", voice_stop: "आवाज़ बंद करें", voice_connecting: "जुड़ रहा है…", clear_view: "साफ़ रंग", staff_settings: "स्टाफ़ सेटिंग्स", setup_another: "दूसरे निवासी के लिए सेट करें", remove_phone: "यह फ़ोन हटाएँ", microphone: "माइक्रोफ़ोन",
+    nav_resident: "निवासी", nav_centre: "देखभाल केंद्र", nav_volunteer: "वॉलंटियर", sign_out: "साइन आउट", language: "भाषा", notifications: "संदेश", no_messages: "अभी कोई संदेश नहीं.", asked_on: "{when} को माँगा", posted_on: "{when} को डाला",
+    n_new_request: "{who} ने माँगा: {title}", n_emergency: "⚠ संभावित आपात स्थिति: {who}: “{text}”",
+    n_volunteer_joined: "{name} “{title}” में जुड़े", n_volunteer_waitlist: "{name} “{title}” की प्रतीक्षा सूची में हैं",
+    n_you_joined: "आप जुड़ गए: “{title}”, {centre}, {when}", n_you_waitlist: "आप “{title}” ({centre}) की प्रतीक्षा सूची में हैं",
+    n_checked_in: "“{title}” की हाज़िरी: +{points} पॉइंट", n_rated: "{who} ने “{title}” को रेटिंग दी: {rating}",
+    n_visit_rated: "निवासी ने आपकी मुलाक़ात “{title}” को रेटिंग दी: {rating}", n_suggestion: "{who} का सुझाव: {title}",
+    n_suggestion_approved: "आपका सुझाव मंज़ूर हुआ: {title} (+{points} पॉइंट)", ngo: "NGO या संस्था", choose_ngo: "एक चुनिए", ngo_other: "अन्य (लिखिए)", ngo_other_label: "संस्था का नाम", ngo_none: "लागू नहीं (मैं ख़ुद सेवा करता/करती हूँ)", not_student: "छात्र नहीं", via: "{ngo} के ज़रिए", rating_3: "अच्छा", rating_2: "ठीक-ठाक", rating_1: "अच्छा नहीं", resident_rated: "निवासी की रेटिंग:", happy_visits: "निवासियों की रेटिंग", no_ratings: "अभी कोई रेटिंग नहीं", accounts: "खाते", back: "वापस", care_home: "देखभाल केंद्र", voice_centre: "कौन सा देखभाल केंद्र? कृपया नाम बोलिए.", voice_stop: "आवाज़ बंद करें", voice_connecting: "जुड़ रहा है…", clear_view: "साफ़ रंग", staff_settings: "स्टाफ़ सेटिंग्स", setup_another: "दूसरे निवासी के लिए सेट करें", remove_phone: "यह फ़ोन हटाएँ", microphone: "माइक्रोफ़ोन",
     default_mic: "डिफ़ॉल्ट माइक्रोफ़ोन", voice: "आवाज़", female: "महिला", male: "पुरुष", test_sound: "आवाज़ जाँचें", system_check: "सिस्टम जाँच",
     change_language: "भाषा बदलें", type_here: "माइक नहीं? अनुरोध यहाँ लिखिए", send: "भेजें", nav_home: "होम",
     mic_none: "आख़िरी माइक नतीजा: अभी नहीं", voice_none: "आवाज़: अभी इस्तेमाल नहीं हुई",
@@ -192,8 +210,9 @@ function tr(key, vars = {}) {
 }
 
 // Day names stored in English ("Sunday") shown in the chosen language; times like "5 pm" stay as they are.
-function trWhen(day, time) {
-  const d = day ? (WORDS.en[day] ? tr(day) : day) : "";
+function trWhen(day, time, createdAt) {
+  const date = createdAt && day !== "Daily" ? dayDate(day, createdAt, uiLang) : "";
+  const d = date || (day ? (WORDS.en[day] ? tr(day) : day) : "");
   return [d, time].filter(Boolean).join(", ") || tr("flexible");
 }
 
@@ -294,4 +313,67 @@ function mountViewToggle() {
   setView(store("awaaz-view") === "clear" ? "clear" : "normal");
 }
 
-document.addEventListener("DOMContentLoaded", () => { mountLanguagePicker(); mountViewToggle(); applyWords(); });
+// ---------- Date bar: today's date and time, and the bell for signed-in staff and volunteers ----------
+function noticeText(n) {
+  const p = { ...n.params };
+  if (p.rating) p.rating = ratingText(p.rating);
+  if (n.kind === "you_joined") p.when = trWhen(p.day, p.time, n.created_at);
+  const waiting = p.status === "waitlist";
+  const kind = waiting && n.kind === "volunteer_joined" ? "volunteer_waitlist" : waiting && n.kind === "you_joined" ? "you_waitlist" : n.kind;
+  return tr(`n_${kind}`, p);
+}
+
+function mountDateBar() {
+  const header = document.querySelector("header.topbar");
+  if (!header || document.body.classList.contains("senior")) return;
+  const bar = el(`<div class="datebar"><div class="datebar-inner"><span class="clock" aria-live="off"></span><span class="bell-wrap"></span></div></div>`);
+  header.after(bar);
+  const clock = bar.querySelector(".clock");
+  const tick = () => (clock.textContent = clockText(uiLang));
+  tick();
+  setInterval(tick, 20000);
+  document.addEventListener("awaaz-lang", tick);
+  if (PAGE_ROLE && PAGE_ROLE !== "resident" && tokenFor()) mountBell(bar.querySelector(".bell-wrap"));
+}
+
+function mountBell(slot) {
+  const button = el(`<button type="button" class="bell" aria-haspopup="true" aria-expanded="false">
+    <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
+    <span class="bell-label"></span><span class="bell-count" hidden></span></button>`);
+  // The list opens as a strip under the date bar and pushes the page down, so it never covers anything.
+  const panel = el(`<div class="bell-panel" hidden><div class="bell-panel-inner"><div class="bell-title"></div><ul class="bell-list"></ul></div></div>`);
+  const bar = slot.closest(".datebar");
+  slot.append(button);
+  bar.append(panel);
+  let items = [];
+  const render = () => {
+    button.querySelector(".bell-label").textContent = tr("notifications");
+    panel.querySelector(".bell-title").textContent = tr("notifications");
+    const unread = items.filter((n) => !n.read).length;
+    const count = button.querySelector(".bell-count");
+    count.hidden = !unread;
+    count.textContent = unread;
+    button.setAttribute("aria-label", `${tr("notifications")}${unread ? ` (${unread})` : ""}`);
+    panel.querySelector(".bell-list").innerHTML = items.length ? items.map((n) =>
+      `<li class="${n.read ? "" : "unread"}"><span>${esc(noticeText(n))}</span><time>${esc(ago(n.created_at, uiLang))} · ${esc(fmtWhen(n.created_at, uiLang))}</time></li>`).join("")
+      : `<li class="empty-note">${esc(tr("no_messages"))}</li>`;
+  };
+  const load = async () => { try { items = (await api("/api/inbox")).items; render(); } catch (e) { /* signed out */ } };
+  button.onclick = async () => {
+    const open = panel.hidden;
+    panel.hidden = !open;
+    button.setAttribute("aria-expanded", String(open));
+    if (open && items.some((n) => !n.read)) {
+      render();
+      try { await api("/api/inbox/read", { method: "POST" }); } catch (e) { /* later */ }
+      items = items.map((n) => ({ ...n, read: 1 }));
+      setTimeout(render, 1500); // show which were new for a moment, then clear the dots
+    }
+  };
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !panel.hidden) { panel.hidden = true; button.setAttribute("aria-expanded", "false"); button.focus(); } });
+  document.addEventListener("awaaz-lang", render);
+  load();
+  setInterval(load, 15000);
+}
+
+document.addEventListener("DOMContentLoaded", () => { mountLanguagePicker(); mountViewToggle(); mountDateBar(); applyWords(); });

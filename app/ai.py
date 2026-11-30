@@ -12,7 +12,8 @@ import urllib.request
 
 from . import parser
 
-API_KEY = (os.environ.get("GROQ_API_KEY") or os.environ.get("AI_API_KEY") or "").strip()
+API_KEY = "".join(k for k in [os.environ.get("GROQ_API_KEY") or os.environ.get("AI_API_KEY") or ""]
+                  if k.strip() and not k.strip().lower().startswith("your") and not k.strip().lower().endswith("here")).strip()
 BASE_URL = os.environ.get("AI_BASE_URL", "https://api.groq.com/openai/v1").rstrip("/")
 MODEL = os.environ.get("AI_MODEL", "openai/gpt-oss-120b")
 LOCAL = "localhost" in BASE_URL or "host.docker.internal" in BASE_URL  # e.g. Ollama needs no key

@@ -28,7 +28,8 @@ function requestCard(q) {
       <div>
         <div class="title">${esc(q.title)} <span class="badge">${esc(tr(q.kind === "need" ? "need" : "event"))}</span>
           ${q.urgency !== "low" ? `<span class="badge warn">${esc(tr(`urgency_${q.urgency}`))}</span>` : ""}</div>
-        <div class="meta"><span>${esc(who)}</span><span>${esc(trWhen(q.day, q.time))}</span>${q.people ? `<span>${esc(tr("people_n", { n: q.people }))}</span>` : ""}
+        <div class="meta"><span>${esc(who)}</span><span>${esc(trWhen(q.day, q.time, q.created_at))}</span>
+          <span>${esc(tr("asked_on", { when: fmtWhen(q.created_at, uiLang) }))}</span>${q.people ? `<span>${esc(tr("people_n", { n: q.people }))}</span>` : ""}
           <span>${esc(tr("spoken_in", { lang: tr(`lang_${q.language}`) }))}</span></div>
         <div class="quote">“${esc(q.original_text)}”</div>
       </div>

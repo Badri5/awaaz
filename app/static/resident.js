@@ -28,6 +28,10 @@ const RATE = {
   te: { ask: "ఎలా జరిగింది?", 3: "బాగుంది", 2: "పరవాలేదు", 1: "బాగోలేదు", thanks: "చెప్పినందుకు ధన్యవాదాలు!", yours: "మీరు చెప్పింది:" },
   hi: { ask: "कैसा रहा?", 3: "अच्छा", 2: "ठीक-ठाक", 1: "अच्छा नहीं", thanks: "बताने के लिए धन्यवाद!", yours: "आपने कहा:" } };
 const FACE = { 3: "😊", 2: "😐", 1: "😞" };
+const NEWS = {
+  en: { title: "My messages", read: "🔊 Read them to me", none: "No messages yet.", close: "Close", asked: "Asked", reading: "Reading your messages", button: "Messages" },
+  te: { title: "నా సందేశాలు", read: "🔊 నాకు చదివి వినిపించండి", none: "ఇంకా సందేశాలు లేవు.", close: "మూసివేయి", asked: "అడిగింది", reading: "మీ సందేశాలు చదువుతున్నాను", button: "సందేశాలు" },
+  hi: { title: "मेरे संदेश", read: "🔊 मुझे पढ़कर सुनाइए", none: "अभी कोई संदेश नहीं.", close: "बंद करें", asked: "माँगा", reading: "आपके संदेश पढ़ रहा हूँ", button: "संदेश" } };
 const ICONS = { games: "🎲", music: "🎵", storytelling: "📖", reading: "📰", workshop: "🎨", celebration: "🎉",
   conversation: "🗣️", medicines: "💊", clothing: "🧥", books: "📚", repairs: "🔧", food: "🍚" };
 const t = (key) => (UI[state.lang] || UI.en)[key];
@@ -93,6 +97,8 @@ async function setLanguage(lang, greetAloud = true) {
   state.msgs = await api(`/api/messages/${lang}`);
   applyLabels();
   document.dispatchEvent(new Event("awaaz-resident-lang"));
+  showToday();
+  loadNews();
   setMicState("off");
   $("lang-step").classList.add("hidden");
   $("talk-step").classList.remove("hidden");
@@ -287,6 +293,8 @@ async function followLanguage(lang) {
   applyLabels();
   loadRequests();
   document.dispatchEvent(new Event("awaaz-resident-lang"));
+  showToday();
+  loadNews();
 }
 
 async function handleTranscript(text, force = false, spokenLang = null) {
@@ -434,7 +442,8 @@ async function loadRequests() {
     const card = el(`<div class="request-card">
       <div class="request-icon">${icon}</div>
       <div class="request-body"><strong>${esc(q.title)}</strong>
-        <div class="when">${esc([q.day, q.time].filter(Boolean).join(", "))}</div>${tracker}</div></div>`);
+        <div class="when">${esc([dayDate(q.day, q.created_at, state.lang) || q.day, q.time].filter(Boolean).join(", "))}</div>
+        <div class="when asked">${esc((NEWS[state.lang] || NEWS.en).asked)}: ${esc(fmtWhen(q.created_at, state.lang))}</div>${tracker}</div></div>`);
     const R = RATE[state.lang] || RATE.en;
     if (q.rating) {
       card.querySelector(".request-body").appendChild(el(`<div class="rated">${FACE[q.rating]} ${esc(R[q.rating])}${q.feedback ? `<br><span class="when">${esc(R.yours)} “${esc(q.feedback)}”</span>` : ""}</div>`));
@@ -449,6 +458,50 @@ async function loadRequests() {
     }
     box.appendChild(card);
   }
+}
+
+// ---------- Today's date, and messages from the care home ----------
+function showToday() { $("today").textContent = state.lang ? clockText(state.lang) : ""; }
+setInterval(showToday, 20000);
+
+let news = [];
+async function loadNews() {
+  try { news = (await api("/api/inbox")).items; } catch (e) { return; }
+  let unread = news.filter((n) => !n.read).length;
+  if (unread && !$("news").classList.contains("hidden")) { // the panel is open: they are looking at them now
+    try { await api("/api/inbox/read", { method: "POST" }); news = news.map((n) => ({ ...n, read: 1 })); unread = 0; } catch (e) { /* later */ }
+  }
+  $("news-count").hidden = !unread;
+  $("news-count").textContent = unread;
+  const N = NEWS[state.lang] || NEWS.en;
+  $("news-chip").setAttribute("aria-label", `${N.button}${unread ? ` (${unread})` : ""}`);
+  if (!$("news").classList.contains("hidden")) renderNews();
+}
+function renderNews() {
+  const N = NEWS[state.lang] || NEWS.en;
+  $("news-title").textContent = N.title;
+  $("news-close").textContent = N.close;
+  $("read-aloud").textContent = N.read;
+  $("read-aloud").disabled = !news.length;
+  $("news-list").innerHTML = news.length ? news.slice(0, 10).map((n) =>
+    `<li class="${n.read ? "" : "unread"}"><span>${esc(n.message)}</span><time>${esc(ago(n.created_at, state.lang))}</time></li>`).join("")
+    : `<li>${esc(N.none)}</li>`;
+}
+async function openNews() {
+  $("news").classList.remove("hidden");
+  await loadNews(); // fresh list, marked read because the panel is now open
+  renderNews();
+  $("news").scrollIntoView({ behavior: "smooth", block: "start" });
+}
+// Read the newest messages aloud, in the same voice as everything else on this screen.
+async function readNewsAloud() {
+  const latest = news.slice(0, 5).map((n) => n.message);
+  if (!latest.length) return;
+  if (state.liveMode) {
+    const note = `(The resident asked you to read their messages from the care home. Read them warmly, newest first, one by one, then ask if they want anything: ${latest.join(" / ")})`;
+    return state.gemini ? state.gemini.sendText(note) : startGemini(note);
+  }
+  for (const m of latest) await say(m);
 }
 
 // A face tap saves the rating straight away; the thanks comes in the same voice as everything else.
@@ -481,6 +534,7 @@ async function pollNotifications() {
   if (!state.liveMode && state.live) return; // standard voice: announce later, not mid-conversation
   try {
     const items = await api(`/api/notifications/${state.residentId}`);
+    if (items.length) loadNews();
     for (const n of items) {
       toast(n.message);
       loadRequests();
@@ -510,6 +564,11 @@ async function init() {
   };
   $("remove-device").onclick = leave;
   $("sign-out").onclick = leave;
+  $("news-chip").onclick = () => ($("news").classList.contains("hidden") ? openNews() : $("news").classList.add("hidden"));
+  $("news-close").onclick = () => $("news").classList.add("hidden");
+  $("read-aloud").onclick = readNewsAloud;
+  setInterval(loadNews, 15000);
+  loadNews();
   const status = await statusPromise;
   state.chatMode = !!status.ai_enabled;
   state.liveMode = !!status.live;

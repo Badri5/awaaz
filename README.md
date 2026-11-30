@@ -94,6 +94,14 @@ the assistant, which saves the rating and their words. They can also ask "what h
 The centre sees each rating on its dashboard, and volunteers see their residents' ratings on their profile.
 With Gemini on, Gemini says everything, including news from the centre, so the voice never changes.
 
+## Messages, dates and reading aloud
+
+Every screen shows today's date and time in the reader's language. Requests show their real date ("Saturday"
+becomes "Sat, 5 Dec") and when they were asked. A 🔔 **Messages** bell on the care centre and volunteer pages
+counts what is new: a request, an emergency, a volunteer joining, a check-in, a rating. The list opens inside
+the page, pushing it down, so it never covers anything. Residents have their own bell, with messages in large
+text and a **🔊 Read them to me** button (read by Gemini when it is on, otherwise by the standard voice).
+
 ## Clear view (low vision and colour blindness)
 
 Every screen has a small **Clear view** button (◐). One tap switches the whole app, on this device, to pure black

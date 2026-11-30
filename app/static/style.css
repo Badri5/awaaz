@@ -443,3 +443,74 @@ html[data-view="clear"] .face:hover { background: #fff; color: #000; }
 @media (max-width: 480px) { .tracker { font-size: 13px; } .request-card { padding: 14px 12px; gap: 10px; } .request-icon { font-size: 34px; } }
 .demo-line .demo-detail { display: block; margin-left: 0; font-size: 15px; }
 .call-link { font-weight: 700; white-space: nowrap; margin-left: 6px; }
+
+/* ---------- Date bar and bell ---------- */
+.datebar { background: var(--white); border-bottom: 1px solid var(--line); }
+.datebar-inner { max-width: 1100px; margin: 0 auto; padding: 8px 24px; display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 52px; }
+.clock { font-size: 17px; font-weight: 700; color: var(--indigo-700); }
+.bell-wrap { position: relative; }
+.bell { display: inline-flex; align-items: center; gap: 8px; background: var(--white); color: var(--indigo-700); border: 2px solid var(--line); padding: 6px 14px; font-size: 16px; }
+.bell:hover { background: var(--white); border-color: var(--indigo-500); }
+.bell svg { width: 20px; height: 20px; }
+.bell-count { background: var(--madder); color: var(--white); border-radius: 999px; min-width: 24px; height: 24px; padding: 0 7px; display: inline-grid; place-items: center; font-size: 14px; }
+.bell-panel { position: absolute; right: 0; top: calc(100% + 8px); width: min(420px, 90vw); max-height: 60vh; overflow-y: auto; background: var(--white);
+  border: 1px solid var(--line); border-radius: 14px; box-shadow: 0 12px 32px rgba(24, 31, 77, .18); z-index: 20; padding: 8px 0; }
+.bell-title { font-weight: 700; font-size: 18px; padding: 8px 18px; }
+.bell-list { list-style: none; margin: 0; padding: 0; }
+.bell-list li { padding: 10px 18px; border-top: 1px solid var(--line); display: grid; gap: 3px; font-size: 16px; line-height: 1.4; }
+.bell-list li.unread { background: #fff7e0; }
+.bell-list li.unread span::before { content: "● "; color: var(--madder); }
+.bell-list time { font-size: 13px; color: var(--muted, #5b6085); }
+.bell-list .empty-note { color: #5b6085; }
+.tile .posted { margin: 0; font-size: 14px; }
+html[data-view="clear"] .datebar { background: #000; border-bottom: 3px solid #fff; }
+html[data-view="clear"] .clock { color: #fff; }
+html[data-view="clear"] .bell { background: #000; color: #fff; border: 3px solid #fff; }
+html[data-view="clear"] .bell-count { background: #fff; color: #000; }
+html[data-view="clear"] .bell-panel { background: #000; border: 3px solid #fff; }
+html[data-view="clear"] .bell-list li { border-top-color: #fff; }
+html[data-view="clear"] .bell-list li.unread { background: #000; font-weight: 700; }
+html[data-view="clear"] .bell-list li.unread span::before { color: #fff; }
+html[data-view="clear"] .bell-list time, html[data-view="clear"] .bell-list .empty-note { color: #fff; }
+@media (max-width: 600px) { .bell-label { display: none; } .clock { font-size: 15px; } }
+
+/* ---------- Resident: today's date and messages ---------- */
+.today { text-align: center; font-size: 22px; font-weight: 700; color: #c5c9ea; margin: 4px 0 14px; }
+.news-chip { position: relative; width: 48px; height: 44px; padding: 0; display: inline-grid; place-items: center; min-width: 0; flex: none; }
+.news-chip svg { width: 24px; height: 24px; }
+.news-count { position: absolute; top: -6px; right: -6px; background: var(--madder); color: #fff; border-radius: 999px; min-width: 24px; height: 24px;
+  padding: 0 6px; font-size: 14px; font-weight: 700; display: grid; place-items: center; }
+.news { background: var(--indigo-800); border: 2px solid var(--indigo-700); border-radius: 20px; padding: 20px 22px; margin: 0 0 20px; text-align: left; }
+.news-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.news-head h2 { margin: 0; font-size: 26px; color: #fff; }
+.read-aloud { width: 100%; margin: 14px 0 6px; font-size: 22px; padding: 14px; background: var(--turmeric); color: var(--indigo-950); }
+.news-list { list-style: none; padding: 0; margin: 0; }
+.news-list li { padding: 12px 2px; border-top: 1px solid var(--indigo-700); font-size: 21px; line-height: 1.4; display: grid; gap: 4px; color: #fff; }
+.news-list li.unread span::before { content: "● "; color: var(--turmeric); }
+.news-list time { font-size: 16px; color: #aeb4e0; }
+.request-card .asked { font-size: 15px; opacity: .85; }
+html[data-view="clear"] .today { color: #fff; }
+html[data-view="clear"] .news { background: #000; border: 3px solid #fff; }
+html[data-view="clear"] .news-count { background: #fff; color: #000; }
+html[data-view="clear"] .read-aloud { background: #fff; color: #000; }
+html[data-view="clear"] .news-list li { border-top-color: #fff; }
+html[data-view="clear"] .news-list time { color: #fff; }
+html[data-view="clear"] .news-list li.unread span::before { color: #fff; }
+@media (max-width: 480px) { .news-chip { width: 42px; height: 40px; } .today { font-size: 18px; } }
+.bell-count[hidden], .news-count[hidden], .bell-panel[hidden] { display: none; }
+.resident .news .read-aloud { background: var(--turmeric); color: var(--indigo-950); border: 0; border-radius: 14px; font-weight: 700; }
+.resident .news .read-aloud:hover { background: #ffc94d; }
+html[data-view="clear"] .resident .news .read-aloud { background: #fff; color: #000; }
+.resident .news-head .secondary { font-size: 18px; padding: 8px 16px; }
+
+/* The messages list is part of the page flow (no floating box over the content). */
+.bell-panel { position: static; width: auto; max-height: none; overflow: visible; box-shadow: none; border: 0; border-top: 1px solid var(--line);
+  border-radius: 0; background: #fbfbfe; padding: 0; z-index: auto; right: auto; top: auto; }
+.bell-panel-inner { max-width: 1100px; margin: 0 auto; padding: 8px 24px 14px; }
+.bell-panel .bell-list { max-height: 260px; overflow-y: auto; border: 1px solid var(--line); border-radius: 12px; background: var(--white); }
+.bell-panel .bell-list li:first-child { border-top: 0; }
+.bell-title { padding: 6px 0 10px; }
+.bell[aria-expanded="true"] { border-color: var(--indigo-500); background: var(--indigo-100, #eef0fb); }
+html[data-view="clear"] .bell-panel { background: #000; border-top: 3px solid #fff; }
+html[data-view="clear"] .bell-panel .bell-list { background: #000; border: 3px solid #fff; }
+html[data-view="clear"] .bell[aria-expanded="true"] { background: #fff; color: #000; }

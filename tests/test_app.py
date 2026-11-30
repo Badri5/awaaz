@@ -748,3 +748,37 @@ def test_volunteer_ngo_and_not_a_student(client):
     v = client.get(f"/api/volunteers/{r['volunteer_id']}").json()
     assert v["college"] == "Not a student" and v["ngo"] == "Not applicable"
     assert client.get("/api/volunteers/1").json()["ngo"].startswith("NSS")
+
+
+def test_placeholder_keys_count_as_not_set(monkeypatch):
+    import importlib
+    from app import ai, live
+    monkeypatch.setenv("GEMINI_API_KEY", "your_gemini_api_key_here")
+    monkeypatch.setenv("GROQ_API_KEY", "your_groq_api_key_here")
+    monkeypatch.delenv("GEMINI_LIVE_TEST_WS", raising=False)
+    try:
+        assert importlib.reload(live).API_KEY == "" and not live.enabled()
+        assert importlib.reload(ai).API_KEY == ""
+    finally:
+        monkeypatch.delenv("GEMINI_API_KEY"); monkeypatch.delenv("GROQ_API_KEY")
+        importlib.reload(live); importlib.reload(ai)
+
+
+def test_bell_messages_for_centre_volunteer_and_resident(client):
+    sneha, karthik = centre(client, 1), volunteer(client, 6)
+    phone = {"Authorization": "Bearer " + client.post("/api/resident-device", json={"resident_id": 3}, headers=sneha).json()["token"]}
+    client.post("/api/inbox/read", headers=sneha)
+    rid = client.post("/api/requests", json={"resident_id": 3, "kind": "event", "category": "games", "title": "Play chess",
+                                             "day": "Saturday", "time": "10 am", "text": "chess aadudaam"}).json()["id"]
+    box = client.get("/api/inbox", headers=sneha).json()
+    assert box["unread"] == 1 and box["items"][0]["kind"] == "new_request" and box["items"][0]["params"]["who"] == "Sharada"
+    client.post(f"/api/requests/{rid}/approve", json={"volunteer_limit": 1}, headers=sneha)
+    client.post(f"/api/requests/{rid}/join", headers=karthik)
+    assert client.get("/api/inbox", headers=sneha).json()["items"][0]["kind"] == "volunteer_joined"
+    mine = client.get("/api/inbox", headers=karthik).json()["items"][0]
+    assert mine["kind"] == "you_joined" and mine["params"]["status"] == "confirmed" and mine["params"]["day"] == "Saturday"
+    res = client.get("/api/inbox", headers=phone).json()
+    assert res["unread"] >= 1 and "Karthik" in res["items"][0]["message"] and res["items"][0]["created_at"]
+    client.post("/api/inbox/read", headers=phone)
+    assert client.get("/api/inbox", headers=phone).json()["unread"] == 0
+    assert client.get("/api/inbox").status_code == 401
