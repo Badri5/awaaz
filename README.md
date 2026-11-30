@@ -18,11 +18,25 @@ volunteer earns impact points.
 docker compose up --build
 ```
 
-Then open **http://localhost:8000** in **Chrome or Edge** and allow microphone access.
+Open **http://localhost:8000** in **Chrome or Edge** and allow the microphone.
 
-The app starts with demo data for three verified centres in Vijayawada, five volunteers and a few requests.
-No API keys are needed. The header shows **"Basic mode (AI key not set)"**, and the built-in parser handles
-Telugu, Hindi, English and mixed speech.
+No API keys are needed. Without them Awaaz runs in **basic mode** (the header says "Basic mode (no AI key)"):
+the browser listens and speaks, and the built-in parser understands Telugu, Hindi, English and mixed speech.
+Everything else works the same: sign-in, approvals, volunteers, tracking and ratings.
+With a free Gemini key (below) the resident gets a real-time spoken conversation instead; the demo video shows it.
+
+### Try it in 3 minutes (demo accounts, PIN 1234 for all)
+
+1. Click **Sign in** → **Resident's phone** → choose **Sneha Old Age Home**, PIN **1234** → choose **Venkata Rao**.
+   Pick **తెలుగు**, tap the big microphone and say *"Sunday carrom aadadaniki evaraina vastara?"*
+   (no microphone? open **Staff settings** at the bottom and type it). Answer the questions and say *"avunu"*.
+2. Open **Care centre** → sign in as **Sneha Old Age Home**, PIN **1234** → approve the request.
+3. Open **Volunteer** → sign in as **Ravi** (`91000 00001`, PIN **1234**) → **Join**. The resident hears who is coming.
+4. Back in **Care centre**, check Ravi in and **Mark completed**. The resident taps 😊 to rate the visit.
+
+Also try: the language menu (English / తెలుగు / हिन्दी) and the ◐ **Clear view** button on any screen.
+Demo data: six care homes in Vijayawada, Guntur, Visakhapatnam and Hyderabad with their residents, and
+volunteers from colleges and NGOs in each city. The sign-in page lists them all.
 
 ### Best: real-time voice conversation with Gemini Live (free key)
 
